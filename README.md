@@ -1,25 +1,42 @@
 # ElectroKit
 
-Otvoreni (open-source) web alat za brze elektrotehničke proračune i analizu osnovnih električnih kola. Radi direktno u browseru bez instalacije i build koraka.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Funkcionalnosti
+**ElectroKit** is a lightweight, zero-build open-source web toolkit for fast electrical engineering calculations. It runs directly in any modern browser with no external dependencies.
 
-- **Omov zakon i snaga (DC)** — automatski proračun napona ($U$), struje ($I$), otpornosti ($R$) i snage ($P$) na osnovu bilo koja dva uneta parametra.
-- **Delitelj napona** — proračun izlaznog napona $U_{out}$, struje i disipacije snage na otpornicima $R_1$ i $R_2$.
-- **LED otpornik** — izbor zaštitnog otpornika, proračun snage i preporuka najbliže standardne E24 vrednosti.
-- **RC / RLC filter i rezonanca** — proračun granične frekvencije $f_c$ (RC) ili rezonantne frekvencije $f_0$ (RLC) i faktora dobrote $Q$.
-- **Pad napona i presek kabla** — brza procena pada napona za bakarne i aluminijumske provodnike.
+**Srpski:** Otvoreni web alat za brze elektrotehničke proračune koji radi direktno u browseru bez instalacije i spoljnih zavisnosti.
 
-## Pokretanje
+## Features / Funkcionalnosti
 
-Otvorite `index.html` direktno u bilo kom modernom browseru ili ga hostujte preko GitHub Pages.
+- **Ohm's Law & DC Power** — compute voltage ($U$), current ($I$), resistance ($R$), and power ($P$) from any two known values.
+- **Voltage Divider** — calculate output voltage $U_{out}$, current, and power dissipation across $R_1$ and $R_2$.
+- **LED Series Resistor** — compute exact resistance, dissipation, and recommended nearest E24 standard value.
+- **RC Filter & RLC Resonance** — cutoff frequency $f_c$, time constant $\tau$, resonant frequency $f_0$, and quality factor $Q$.
+- **Cable Voltage Drop** — voltage drop and power loss estimation for copper (Cu) and aluminum (Al) conductors.
 
-## Struktura
+## Quick Start / Pokretanje
 
-- `index.html` — korisnički interfejs i tabovi kalkulatora
-- `styles.css` — responzivni tamni dizajn
-- `app.js` — logika proračuna i interaktivni prikaz
+Open `index.html` directly in any modern browser, or deploy the repository directly with **GitHub Pages**.
 
-## Licenca
+## Project Structure
 
-MIT — pogledajte [LICENSE](LICENSE).
+- `index.html` — UI layout and calculator tabs
+- `styles.css` — responsive dark theme
+- `app.js` — pure JavaScript calculation engine
+- `CONTRIBUTING.md` — how to contribute new calculators or fixes
+- `SECURITY.md` — vulnerability reporting guidelines
+
+## Roadmap
+
+- [ ] AC impedance and reactance calculator (RL / RC / RLC)
+- [ ] Unit tests for core engineering formulas
+- [ ] Three-phase voltage drop and power factor correction
+- [ ] Interactive frequency response SVG plot
+
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

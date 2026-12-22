@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ElectroKit — Elektrotehnički kalkulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⚡</span>
+      <div>
+        <h1>ElectroKit</h1>
+        <p>Otvoreni alat za brze elektrotehničke proračune</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="ohm">Omov zakon</button>
+      <button class="tab" data-tab="divider">Delitelj napona</button>
+      <button class="tab" data-tab="led">LED otpornik</button>
+      <button class="tab" data-tab="rlc">RC / RLC</button>
+      <button class="tab" data-tab="cable">Pad napona</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Omov zakon -->
+    <section class="panel active" id="panel-ohm">
+      <h2>Omov zakon i snaga (DC)</h2>
+      <p class="hint">Unesite tačno <strong>dva</strong> poznata parametra, a ostala polja ostavite prazna.</p>
+      <div class="grid">
+        <label>Napon U (V)<input id="ohm-u" type="number" step="any" placeholder="npr. 12" /></label>
+        <label>Struja I (A)<input id="ohm-i" type="number" step="any" placeholder="npr. 0.5" /></label>
+        <label>Otpornost R (Ω)<input id="ohm-r" type="number" step="any" placeholder="npr. 24" /></label>
+        <label>Snaga P (W)<input id="ohm-p" type="number" step="any" placeholder="npr. 6" /></label>
+      </div>
+      <div class="actions">
+        <button id="ohm-calc" class="primary">Izračunaj</button>
+        <button id="ohm-clear" class="secondary">Obriši</button>
+      </div>
+      <div class="result" id="ohm-result">Unesite dva parametra i kliknite na „Izračunaj“.</div>
+    </section>
+
+    <!-- Delitelj napona -->
+    <section class="panel" id="panel-divider">
+      <h2>Delitelj napona</h2>
+      <p class="hint">Proračun izlaznog napona na otporniku R₂ u rednoj vezi.</p>
+      <div class="grid">
+        <label>Ulazni napon U<sub>in</sub> (V)<input id="div-vin" type="number" step="any" value="12" /></label>
+        <label>Otpornik R₁ (Ω)<input id="div-r1" type="number" step="any" value="10000" /></label>
+        <label>Otpornik R₂ (Ω)<input id="div-r2" type="number" step="any" value="4700" /></label>
+      </div>
+      <div class="actions">
+        <button id="div-calc" class="primary">Izračunaj</button>
+      </div>
+      <div class="result" id="div-result"></div>
+    </section>
+
+    <!-- LED otpornik -->
+    <section class="panel" id="panel-led">
+      <h2>Zaštitni otpornik za LED</h2>
+      <p class="hint">Izračunava minimalnu otpornost, snagu i najbližu standardnu E24 vrednost.</p>
+      <div class="grid">
+        <label>Napon napajanja U<sub>s</sub> (V)<input id="led-vs" type="number" step="any" value="5" /></label>
+        <label>Pad napona LED U<sub>f</sub> (V)<input id="led-vf" type="number" step="any" value="2.0" /></label>
+        <label>Struja LED I<sub>f</sub> (mA)<input id="led-if" type="number" step="any" value="20" /></label>
+        <label>Broj LED dioda u seriji<input id="led-n" type="number" step="1" min="1" value="1" /></label>
+      </div>
+      <div class="actions">
+        <button id="led-calc" class="primary">Izračunaj</button>
+      </div>
+      <div class="result" id="led-result"></div>
+    </section>
+
+    <!-- RC / RLC -->
+    <section class="panel" id="panel-rlc">
+      <h2>RC filter i RLC rezonanca</h2>
+      <p class="hint">Proračun granične frekvencije za RC filter i rezonantne frekvencije za serijsko RLC kolo.</p>
+      <div class="grid">
+        <label>Otpornost R (Ω)<input id="rlc-r" type="number" step="any" value="1000" /></label>
+        <label>Kapacitivnost C (µF)<input id="rlc-c" type="number" step="any" value="1" /></label>
+        <label>Induktivnost L (mH, opciono)<input id="rlc-l" type="number" step="any" value="10" /></label>
+      </div>
+      <div class="actions">
+        <button id="rlc-calc" class="primary">Izračunaj</button>
+      </div>
+      <div class="result" id="rlc-result"></div>
+    </section>
+
+    <!-- Pad napona -->
+    <section class="panel" id="panel-cable">
+      <h2>Pad napona i provera kabla</h2>
+      <p class="hint">Procena pada napona za jednofaznu DC/AC liniju (povratna putanja 2×L).</p>
+      <div class="grid">
+        <label>Materijal
+          <select id="cab-mat">
+            <option value="0.0172">Bakar (Cu, ρ = 0.0172 Ω·mm²/m)</option>
+            <option value="0.0282">Aluminijum (Al, ρ = 0.0282 Ω·mm²/m)</option>
+          </select>
+        </label>
+        <label>Napon mreže U (V)<input id="cab-u" type="number" step="any" value="230" /></label>
+        <label>Struja opterećenja I (A)<input id="cab-i" type="number" step="any" value="10" /></label>
+        <label>Dužina kabla L (m)<input id="cab-l" type="number" step="any" value="25" /></label>
+        <label>Presek S (mm²)<input id="cab-s" type="number" step="any" value="2.5" /></label>
+      </div>
+      <div class="actions">
+        <button id="cab-calc" class="primary">Izračunaj</button>
+      </div>
+      <div class="result" id="cab-result"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    ElectroKit · MIT License · Radi potpuno lokalno bez spoljnih zavisnosti.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
